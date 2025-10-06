@@ -118,7 +118,6 @@ Get Hired addresses these limitations by understanding semantic meaning beyond k
 #### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/dhou22/Get-Hired-Project.git
 cd Get-Hired-Project
 ```
 
@@ -508,7 +507,6 @@ MiniLM-L6-v2   | 94%           | 0.85            | 0.08s
 - Skills gap analysis
 - Automated interview question generation
 
-See the [open issues](https://github.com/dhou22/Get-Hired-Project/issues) for proposed features and known issues.
 
 ---
 
@@ -559,13 +557,8 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-## Contact
 
-**Project Maintainer:** dhou22
 
-- GitHub: [@dhou22](https://github.com/dhou22)
-- Project Link: [https://github.com/dhou22/Get-Hired-Project](https://github.com/dhou22/Get-Hired-Project)
-- Issues: [Report a Bug](https://github.com/dhou22/Get-Hired-Project/issues)
 
 ---
 
@@ -599,10 +592,9 @@ This project was made possible by:
 
 <div align="center">
 
-Made by [dhou22](https://github.com/dhou22)
+
 
 If you find this project helpful, please consider giving it a star.
 
-![GitHub stars](https://img.shields.io/github/stars/dhou22/Get-Hired-Project?style=social)
 
 </div>
