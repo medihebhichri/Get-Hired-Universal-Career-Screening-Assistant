@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Matching Platform - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #4facfe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: #6c757d;
+            font-size: 16px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 5px;
+            margin-bottom: 30px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+
+        .demo-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .demo-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .demo-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .demo-btn {
+            padding: 10px;
+            border: 1px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .demo-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .status-indicator {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .status-connected {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">
+            <h1>CV Match</h1>
+            <p>AI-Powered Talent Matching Platform</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="showAuthForm('login')">Login</button>
+            <button class="auth-tab" onclick="showAuthForm('register')">Register</button>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form active">
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" class="form-control" value="iheb.hichri1313@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="form-control" value="demo123" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" class="form-control" required minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>I am a:</label>
+                <select id="userType" class="form-control" required>
+                    <option value="">Select User Type</option>
+                    <option value="hr">HR / Recruiter</option>
+                    <option value="jobseeker">Job Seeker</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <div class="demo-section">
+            <h3>Demo Accounts</h3>
+            <p>Quick login with pre-created accounts:</p>
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="demoLogin('hr')">Demo HR Login</button>
+                <button class="demo-btn" onclick="demoLogin('jobseeker')">Demo Job Seeker</button>
+            </div>
+            <div id="apiStatus" class="status-indicator">Checking backend...</div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:8000';
+
+        // Check backend connection on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            checkBackendConnection();
+        });
+
+        async function checkBackendConnection() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/health`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('apiStatus').innerHTML =
+                        `<span class="status-connected">✓ Backend Connected (${API_BASE_URL})</span>`;
+                } else {
+                    throw new Error('Backend not responding');
+                }
+            } catch (error) {
+                document.getElementById('apiStatus').innerHTML =
+                    `<span class="status-error">✗ Backend Offline - Make sure backend is running on port 8000</span>`;
+            }
+        }
+
+        function showAuthForm(formType) {
+            // Update tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById(formType + 'Form').classList.add('active');
+
+            // Clear messages
+            hideMessages();
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            // Handle different types of error messages
+            if (typeof message === 'object') {
+                errorDiv.textContent = JSON.stringify(message);
+            } else {
+                errorDiv.textContent = String(message);
+            }
+            errorDiv.style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = String(message);
+            successDiv.style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function hideMessages() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideMessages();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+
+            if (!email || !password) {
+                showError('Please enter both email and password');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Logging in...';
+
+            try {
+                console.log('Attempting login with:', { email, password: '***' });
+
+                const response = await fetch(`${API_BASE_URL}/api/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                console.log('Login response status:', response.status);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Login successful:', data);
+
+                    // Store authentication data
+                    const user = data.user;
+                    const token = data.access_token;
+
+                    if (user.user_type === 'hr') {
+                        localStorage.setItem('hr_token', token);
+                        localStorage.setItem('hr_user', JSON.stringify(user));
+                        showSuccess('Login successful! Redirecting to HR Dashboard...');
+                        setTimeout(() => {
+                            window.location.href = 'hr_dashboard.html';
+                        }, 1500);
+                    } else if (user.user_type === 'jobseeker') {
+                        localStorage.setItem('job_seeker_token', token);
+                        localStorage.setItem('job_seeker_user', JSON.stringify(user));
+                        showSuccess('Login successful! Redirecting to Job Portal...');
+                        setTimeout(() => {
+                            window.location.href = 'job_portal.html';
+                        }, 1500);
+                    } else {
+                        showError('Invalid user type received from server');
+                    }
+                } else {
+                    // Handle error response
+                    let errorMessage = 'Login failed';
+                    try {
+                        const errorData = await response.json();
+                        errorMessage = errorData.detail || errorData.message || errorMessage;
+                    } catch {
+                        errorMessage = `Login failed: ${response.status} ${response.statusText}`;
+                    }
+
+                    console.log('Login failed:', errorMessage);
+                    showError(errorMessage);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showError(`Connection failed: ${error.message}. Make sure backend is running on ${API_BASE_URL}`);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+            }
+        });
+
+        // Register Form Handler
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            hideMessages();
+
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const userType = document.getElementById('userType').value;
+
+            // Validation
+            if (!userType) {
+                showError('Please select whether you are an HR/Recruiter or Job Seeker');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('Passwords do not match');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters long');
+                return;
+            }
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating Account...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        full_name: name,
+                        email: email,
+                        password: password,
+                        user_type: userType
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showSuccess('Account created successfully! Please login to continue.');
+
+                    // Switch to login form
+                    setTimeout(() => {
+                        showAuthForm('login');
+                        document.getElementById('loginEmail').value = email;
+                        document.getElementById('registerForm').reset();
+                    }, 2000);
+                } else {
+                    let errorMessage = 'Registration failed';
+                    try {
+                        const errorData = await response.json();
+                        errorMessage = errorData.detail || errorData.message || errorMessage;
+                    } catch {
+                        errorMessage = `Registration failed: ${response.status} ${response.statusText}`;
+                    }
+                    showError(errorMessage);
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showError(`Connection failed: ${error.message}`);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Account';
+            }
+        });
+
+        // Demo login functionality
+        function demoLogin(userType) {
+            if (userType === 'hr') {
+                document.getElementById('loginEmail').value = 'hr@demo.com';
+                document.getElementById('loginPassword').value = 'demo123';
+            } else {
+                document.getElementById('loginEmail').value = 'iheb.hichri1313@gmail.com';
+                document.getElementById('loginPassword').value = 'demo123';
+            }
+            showAuthForm('login');
+        }
+    </script>
+</body>
+</html>

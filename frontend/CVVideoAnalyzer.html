@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Video Analyzer - Interview Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .upload-section {
+            background: #f8f9fa;
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-section:hover {
+            background: #e9ecef;
+            border-color: #764ba2;
+        }
+
+        .upload-section.dragover {
+            background: #d4e3fc;
+            border-color: #4CAF50;
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .upload-section h3 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .upload-section p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 10px;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .video-preview {
+            margin: 30px 0;
+            display: none;
+        }
+
+        .video-preview video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .overall-stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .sentence-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .sentence-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .sentence-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .timestamp {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .quality-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .quality-excellent { background: #4CAF50; color: white; }
+        .quality-good { background: #2196F3; color: white; }
+        .quality-average { background: #FF9800; color: white; }
+        .quality-needs-improvement { background: #f44336; color: white; }
+
+        .sentence-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .emotion-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .emotion-tag {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .emotion-confident { background: #4CAF50; color: white; }
+        .emotion-calm { background: #2196F3; color: white; }
+        .emotion-nervous { background: #FF9800; color: white; }
+        .emotion-neutral { background: #9E9E9E; color: white; }
+
+        .feedback-list {
+            margin-top: 10px;
+        }
+
+        .feedback-item {
+            padding: 8px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            background: #e3f2fd;
+            color: #1976D2;
+        }
+
+        .recommendations {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .recommendations h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .recommendations ul {
+            list-style: none;
+        }
+
+        .recommendations li {
+            padding: 8px 0;
+            color: #856404;
+        }
+
+        .recommendations li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .metric {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎥 CV Video Analyzer</h1>
+            <p>AI-Powered Interview & Speech Analysis</p>
+        </div>
+
+        <div class="content">
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-icon">📹</div>
+                <h3>Upload Your Interview Video</h3>
+                <p>Drag and drop or click to select a video file (MP4, AVI, MOV)</p>
+                <input type="file" id="videoInput" accept="video/*">
+                <button class="btn" onclick="document.getElementById('videoInput').click()">
+                    Choose Video
+                </button>
+            </div>
+
+            <div class="video-preview" id="videoPreview">
+                <video id="previewVideo" controls></video>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" id="analyzeBtn">Analyze Video</button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <h3>Analyzing your video...</h3>
+                <p>This may take a few minutes. We're analyzing speech, voice emotions, and facial expressions.</p>
+            </div>
+
+            <div class="results" id="results">
+                <div class="overall-stats" id="overallStats"></div>
+                <h2 style="margin-bottom: 20px;">📝 Detailed Analysis</h2>
+                <div id="sentenceResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFile = null;
+
+        const uploadSection = document.getElementById('uploadSection');
+        const videoInput = document.getElementById('videoInput');
+        const videoPreview = document.getElementById('videoPreview');
+        const previewVideo = document.getElementById('previewVideo');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+
+        // Drag and drop functionality
+        uploadSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadSection.classList.add('dragover');
+        });
+
+        uploadSection.addEventListener('dragleave', () => {
+            uploadSection.classList.remove('dragover');
+        });
+
+        uploadSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadSection.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('video/')) {
+                handleFileSelect(file);
+            }
+        });
+
+        videoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleFileSelect(file);
+            }
+        });
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            const url = URL.createObjectURL(file);
+            previewVideo.src = url;
+            videoPreview.style.display = 'block';
+            results.style.display = 'none';
+        }
+
+        analyzeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            videoPreview.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('video', selectedFile);
+
+            try {
+                const response = await fetch('http://localhost:5000/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    displayResults(data);
+                } else {
+                    alert('Error analyzing video: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('Error connecting to server: ' + error.message);
+            } finally {
+                loading.style.display = 'none';
+            }
+        });
+
+        function displayResults(data) {
+            const { analysis, overall } = data;
+
+            // Display overall statistics
+            const overallStats = document.getElementById('overallStats');
+            overallStats.innerHTML = `
+                <h2>📊 Overall Performance</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>${overall.average_quality_score}</h3>
+                        <p>Quality Score</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${overall.dominant_emotion}</h3>
+                        <p>Dominant Emotion</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${overall.total_sentences}</h3>
+                        <p>Sentences</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>${overall.total_words}</h3>
+                        <p>Words</p>
+                    </div>
+                </div>
+                ${overall.recommendation && overall.recommendation.length > 0 ? `
+                <div class="recommendations">
+                    <h3>💡 Recommendations</h3>
+                    <ul>
+                        ${overall.recommendation.map(rec => `<li>${rec}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+            `;
+
+            // Display sentence-by-sentence analysis
+            const sentenceResults = document.getElementById('sentenceResults');
+            sentenceResults.innerHTML = analysis.map((item, index) => `
+                <div class="sentence-card">
+                    <div class="sentence-header">
+                        <span class="timestamp">⏱️ ${formatTime(item.timestamp)}</span>
+                        <span class="quality-badge quality-${item.quality.level.replace(' ', '-')}">
+                            ${item.quality.level.toUpperCase()} (${item.quality.score}/100)
+                        </span>
+                    </div>
+
+                    <div class="sentence-text">
+                        "${item.text}"
+                    </div>
+
+                    <div class="emotion-tags">
+                        <span class="emotion-tag emotion-${item.voice_emotion}">
+                            🎤 Voice: ${item.voice_emotion}
+                        </span>
+                        ${item.face_detected ? `
+                        <span class="emotion-tag emotion-${item.facial_emotion}">
+                            😊 Face: ${item.facial_emotion}
+                        </span>
+                        ` : '<span class="emotion-tag" style="background: #ccc;">Face not detected</span>'}
+                        <span class="emotion-tag" style="background: #6c757d; color: white;">
+                            💪 Confidence: ${Math.round(item.confidence * 100)}%
+                        </span>
+                    </div>
+
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-label">Pitch</div>
+                            <div class="metric-value">${item.pitch.toFixed(1)} Hz</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Energy</div>
+                            <div class="metric-value">${(item.energy * 100).toFixed(1)}%</div>
+                        </div>
+                    </div>
+
+                    ${item.quality.feedback && item.quality.feedback.length > 0 ? `
+                    <div class="feedback-list">
+                        ${item.quality.feedback.map(fb =>
+                            `<div class="feedback-item">💬 ${fb}</div>`
+                        ).join('')}
+                    </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            results.style.display = 'block';
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+    </script>
+</body>
+</html>

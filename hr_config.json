@@ -1,0 +1,13 @@
+{
+  "email": {
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "iheb.hichri1313@gmail.com",
+    "password": "nnhbttpkustxxjeu",
+    "sender_name": "CV Matching Platform",
+    "company_name": "Tech Solutions Inc.",
+    "hr_emails": ["iheb.hichri1313@gmail.com"]
+  },
+  "acceptance_threshold": 75.0,
+  "notification_threshold": 65.0
+}
