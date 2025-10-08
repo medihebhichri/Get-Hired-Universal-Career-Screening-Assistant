@@ -1,0 +1,4 @@
+langchain
+langchain-groq
+gradio<4.0
+python-dotenv
